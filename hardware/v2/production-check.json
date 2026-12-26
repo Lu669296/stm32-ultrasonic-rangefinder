@@ -1,0 +1,43 @@
+{
+  "board_mm": [
+    65,
+    54
+  ],
+  "pins": 307,
+  "bom_refs": 102,
+  "cpl_refs": 102,
+  "flying_probe_entries": 120,
+  "bare_test_points": 18,
+  "all_top": true,
+  "top_paste_flashes": 177,
+  "top_paste_regions": 108,
+  "top_paste_total": 285,
+  "plated_usb_slots": 4,
+  "nonplated_usb_locators_mm": [
+    0.6,
+    0.6
+  ],
+  "through_vias": 80,
+  "gerber_parts": [
+    "Drill_NPTH_Through.DRL",
+    "Drill_PTH_Through.DRL",
+    "Drill_PTH_Through_Via.DRL",
+    "FlyingProbeTesting.json",
+    "Gerber_BoardOutlineLayer.GKO",
+    "Gerber_BottomLayer.GBL",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_DocumentLayer.GDL",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Gerber_TopLayer.GTL",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "PCB下单必读.txt"
+  ],
+  "files_sha256": {
+    "V2_PCB2_Gerber.zip": "42327e649985dd1a500ca4d59da092c8b95523ac5eaed2403d5ec00647c2441b",
+    "V2_PCB2_BOM.csv": "c1b25f007b40288e6ceddcb9b78a97763be6bd67ab608ca2a2a68bf3551972e1",
+    "V2_PCB2_CPL.csv": "8c5c3a4778fc176f364c1311c67a87710297617afe9e60e4b5d1ebaba0f8166e"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "01_Power_MCU",
+  "erc": [
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "20fddad72eaec2e0",
+          "sheet": "478de47aa3ddf467",
+          "name": "NRST"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "956d28dc619949c5",
+          "sheet": "478de47aa3ddf467",
+          "name": "KEY1"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "003b60014dc69d50",
+          "sheet": "478de47aa3ddf467",
+          "name": "KEY2"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "67045839984f5f49",
+          "sheet": "478de47aa3ddf467",
+          "name": "KEY3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "b6944aacc0892fdd",
+          "sheet": "478de47aa3ddf467",
+          "name": "Q101($1I31)"
+        }
+      ]
+    }
+  ],
+  "netlist_checks": {
+    "scope": "Exported netlist against all four WIP manifests; not ERC/analog/PCBA/physical validation",
+    "components": 102,
+    "expected_components": 102,
+    "checked_pins": 278,
+    "failures": [],
+    "unexpected_components": [],
+    "duplicate_refs": [],
+    "pass": true
+  }
+}

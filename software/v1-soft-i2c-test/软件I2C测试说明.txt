@@ -1,0 +1,34 @@
+﻿软件I2C最小地址测试（2026-11-28）
+原工程 D:\chaoshengbo_V1\software 保持原样。
+本独立测试工程：D:\chaoshengbo_V1\software_soft_i2c_test\MDK-ARM\xinshengbei.uvprojx
+目前测试开关为1。只编译，未自动烧录。
+
+启用/撤销：Core/Inc/v1_config.h 的 V1_SOFT_I2C_TEST_ONLY：
+1 = 软件I2C测试；0 = 恢复正常V1启动和任务。更改后重新编译、手动烧录。
+也可以直接回到原 software 工程，彻底避开测试副本。
+
+测试模式：HAL初始化和系统时钟配置后进入独立测试；跳过MX_GPIO_Init、MX_I2C1_Init、MX_TIM2_Init、V1_App_Init及全部业务任务。
+PB6=SCL、PB7=SDA，普通GPIO开漏，GPIO_NOPULL，2MHz引脚速度（不是I2C时钟）；需外部各10kΩ上拉至3.3V。
+硬件I2C1复位后关闭时钟，不调用其初始化。每半周期至少50us，软件总线约10kHz。
+释放两线、等待100ms、记录初始电平；先探测7位0x3C，再探测0x3D，地址字节为0x78/0x7A（写方向）。
+每次START、8位地址、释放SDA读取第9位ACK、STOP；不发送任何显示初始化命令。
+初始总线低时不发送START。SCL等待有超时，无无限重试。完成后释放两线并停在main.c中USER SysInit内while(1)等待。
+
+Keil Watch添加 g_soft_i2c_diag（volatile全局结构体）：
+started/completed：1表示已开始/已完成。
+initial_idr：初始GPIOB IDR；initial_scl/initial_sda：1高，0低。
+gpio_crl & 0xFF000000 正常为0x66000000（普通开漏、2MHz）。
+gpio_odr & 0xC0 正常为0xC0。
+rcc_apb1enr & 0x200000 正常为0（硬件I2C1时钟关闭）。
+probe_3c、probe_3d：分别展开观察address7、address_byte、ack、ack_idr、result、stop_ok。
+ack：0未采样，1收到ACK（低），2没有ACK（高）。
+每个probe.result：0未执行，1收到ACK，2没有ACK，3总线空闲电平低，4 SCL超时，5发送1时SDA无法读高，6 STOP后两线未释放高。
+stop_ok：1通过；0失败或未执行。
+总result：0未完成，1至少一个地址ACK，2两个地址均NACK，3有总线电平/时序异常。
+final_idr：最后一次释放后的GPIOB输入采样。
+这些字段是本次一次性测试的记录，不是持续更新的实时电压显示。
+
+新增：Core/Inc/soft_i2c_test.h、Core/Src/soft_i2c_test.c。
+仅在本副本修改：Core/Src/main.c、Core/Inc/v1_config.h、MDK-ARM/xinshengbei.uvprojx。
+OLED驱动、正常I2C驱动、gpio.c和CubeMX .ioc未改；测试分支在初始化这些外设之前接管。
+ARM模拟仅验证软件位序、ACK采样与异常分支，不能替代实板验证；收到ACK也不代表OLED显示已初始化。

@@ -1,26 +1,22 @@
 # STM32 超声波测距仪
 
-一台基于 STM32F103C8T6 的超声波飞行时间测距仪。V1 使用 NE555 产生约 40 kHz 的发射脉冲串，STM32 捕获接收比较器的下降沿，并在 OLED 上显示距离和保存的长、宽、高。V2 将发射改为定时器与专用驱动，并加入 ADC + DMA 回波采样和串口导出。
-
-<p>
-  <img src="hardware/v1/photos/board-front.jpg" alt="V1 实物，斜视" width="270">
-  <img src="hardware/v1/photos/board-top.jpg" alt="V1 实物，俯视" width="360">
+<p align="center">
+  <img src="V1/Demo/Photos/Board-Angled.jpg" width="260" alt="超声波测距仪 V1 实物斜视图">
+  <img src="V1/Demo/Photos/Board-Top.jpg" width="460" alt="超声波测距仪 V1 实物俯视图">
 </p>
 
-| 内容 | 从这里开始 |
+**V1 成品** · 基于 STM32F103 的超声波飞行时间测距仪。OLED 显示距离和温度，按键可保存三个方向的测量结果，并计算面积与体积。
+
+[观看三向测量结果](V1/Demo/Videos/Three-Dimension-Results.mp4) · [观看设备运行与按键演示](V1/Demo/Videos/Controls.mp4)
+
+## 硬件与固件
+
+| 内容 | 项目文件 |
 | --- | --- |
-| 硬件 | [原理图、原生 EDA 工程、PCB、BOM 和制造文件](hardware/README.md) |
-| 软件 | [V1/V2 固件、CubeMX 和 Keil 工程、烧录文件与上位机](software/README.md) |
-| 调试 | [逐级示波器实测、三向结果视频、按键演示](debug/README.md) |
+| 硬件 | [原理图与 PCB 预览](V1/Hardware/) · [嘉立创 EDA 工程](V1/Hardware/Rangefinder.epro2) |
+| 固件 | [源代码](V1/Software/) · [Keil 工程](V1/Software/MDK-ARM/chaoshengbo.uvprojx) · [烧录文件](V1/Software/Firmware.hex) |
+| 实测 | [发射、接收、放大、检波和比较器波形](V1/Demo/) |
 
-## 测距原理
+NE555 产生约 40 kHz 的发射信号。回波经过放大、检波和阈值比较后，由 STM32 的 TIM2 捕获有效边沿，结合 DS18B20 温度换算距离。
 
-发射后，接收探头把回波转换成电信号。V1 经过放大、包络检波、阈值比较后，由 TIM2 记录有效边沿。飞行时间是声波往返目标的时间，距离由 `d = c × t / 2` 换算。固件可根据 DS18B20 温度调整声速。
-
-V1 有实物、逐级波形和 OLED 结果录像。V2 包含制板和软件验证资料，整机装配、声学测试和量程验收待实板验证。调试页同时列出每项证据的范围。
-
-## 许可
-
-- 项目原创硬件设计使用 [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt)。
-- 项目原创固件和工具使用 [MIT](LICENSE)。ST HAL、CMSIS、生成代码及其他第三方材料适用各自的许可或权利声明，见 [第三方说明](THIRD_PARTY.md)。
-- 项目原创说明、照片和演示视频使用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。
+原创硬件采用 [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt)，原创固件采用 [MIT](LICENSE)，原创说明与影像采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。[第三方材料](THIRD_PARTY.md)

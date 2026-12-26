@@ -13,6 +13,4 @@
 *.lnp
 **/Objects/
 **/Listings/
-software/v1/MDK-ARM/xinshengbei/
-software/v1-soft-i2c-test/MDK-ARM/xinshengbei/
-software/v2/MDK-ARM/MDK-ARM/V2_Firmware/
+/V1/Software/MDK-ARM/xinshengbei/
